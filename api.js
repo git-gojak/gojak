@@ -385,23 +385,17 @@ async function getAccessToken() {
     );
   }
 
-  async function request(action, payload = {}) {
-    // Bila sesi kedaluwarsa, data publik tetap boleh dibaca. Aksi Admin tetap
-    // diverifikasi ulang oleh Pages Function dan database.
-    await ensureProfile().catch(function () {
-      currentUser = null;
-      notifyAuth();
-      return null;
-    });
 
-    const result = await apiFetch("/request", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, payload })
-    });
+async function request(action, payload = {}) {
+  const result = await apiFetch("/request", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, payload })
+  });
 
-    return result;
-  }
+  return result;
+}
+
 
   async function get(action, params = {}) {
     const result = await request(action, params);
