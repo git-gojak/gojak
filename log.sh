@@ -9,7 +9,7 @@
 set -Eeuo pipefail
 
 PORT=47831
-ALLOWED_ORIGIN="https://koggj.pages.dev"
+ALLOWED_ORIGIN="https://gojak.pages.dev"
 IDLE_TIMEOUT=900
 
 for cmd in python3 sudo hostname lscpu lsblk awk sed tr sort; do
