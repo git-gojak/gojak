@@ -52,7 +52,7 @@ async function readIdentity(request, env) {
   try {
     // Neon Auth menggunakan base URL lengkap sebagai issuer.
     // Jangan menghilangkan path /neondb/auth menjadi origin saja.
-    const issuer = env.NEON_AUTH_BASE_URL.replace(/\/+$/, '');
+    const issuer = new URL(env.NEON_AUTH_BASE_URL).origin;
   const { payload } = await jwtVerify(match[1], getJwks(env), {
   issuer,
   algorithms: ['EdDSA']
