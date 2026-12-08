@@ -1,17 +1,22 @@
+
 const ALLOWED_ORIGIN = 'https://gojak.pages.dev';
 
 function rewriteCookie(cookie) {
   let value = cookie
     .replace(/;\s*Domain=[^;]+/ig, '')
-    .replace(/;\s*Path=[^;]+/ig, '; Path=/');
+    .replace(/;\s*Path=[^;]+/ig, '; Path=/')
+    .replace(/;\s*Partitioned\b/ig, '');
 
   if (!/;\s*Path=/i.test(value)) value += '; Path=/';
+
   if (/;\s*SameSite=[^;]+/i.test(value)) {
     value = value.replace(/;\s*SameSite=[^;]+/ig, '; SameSite=Lax');
   } else {
     value += '; SameSite=Lax';
   }
+
   if (!/;\s*Secure/i.test(value)) value += '; Secure';
+
   return value;
 }
 
@@ -24,14 +29,20 @@ export async function onRequest(context) {
   }
 
   if (!env.NEON_AUTH_BASE_URL) {
-    return new Response(JSON.stringify({ message: 'Konfigurasi Neon Auth belum tersedia.' }), {
+    return new Response(JSON.stringify({
+      message: 'Konfigurasi Neon Auth belum tersedia.'
+    }), {
       status: 503,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store'
+      }
     });
   }
 
   const incoming = new URL(request.url);
   const path = incoming.pathname.replace(/^\/auth\/?/, '');
+
   if (!path || path.split('/').some((part) => part === '..')) {
     return new Response('Endpoint Auth tidak valid.', { status: 404 });
   }
@@ -46,11 +57,13 @@ export async function onRequest(context) {
   }
 
   let body;
+
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     body = await request.arrayBuffer();
   }
 
   let upstream;
+
   try {
     upstream = await fetch(target.toString(), {
       method: request.method,
@@ -59,17 +72,24 @@ export async function onRequest(context) {
       redirect: 'manual'
     });
   } catch {
-    return new Response(JSON.stringify({ message: 'Layanan login Neon sedang tidak dapat dihubungi.' }), {
+    return new Response(JSON.stringify({
+      message: 'Layanan login Neon sedang tidak dapat dihubungi.'
+    }), {
       status: 502,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store'
+      }
     });
   }
 
   const responseHeaders = new Headers();
+
   for (const name of ['content-type', 'cache-control', 'location']) {
     const value = upstream.headers.get(name);
     if (value) responseHeaders.set(name, value);
   }
+
   responseHeaders.set('Cache-Control', 'no-store, private');
   responseHeaders.set('X-Content-Type-Options', 'nosniff');
 
