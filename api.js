@@ -70,33 +70,39 @@
     return data;
   }
 
-  async function getAccessToken() {
-    const response = await fetch(`${AUTH_URL}/token`, {
-      method: "GET",
-      credentials: "same-origin",
-      cache: "no-store",
-      headers: { Accept: "application/json" }
-    });
-
-    if (response.status === 401 || response.status === 403) {
-      return null;
+ 
+async function getAccessToken() {
+  const response = await fetch(`${AUTH_URL}/get-session`, {
+    method: "GET",
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: {
+      Accept: "application/json"
     }
+  });
 
-    const data = await readJson(response);
-
-    if (!response.ok) {
-      throw new Error(
-        data?.message ||
-        "Token sesi Neon Auth belum dapat diambil."
-      );
-    }
-
-    if (!data?.token) {
-      throw new Error("Neon Auth tidak mengembalikan token akses.");
-    }
-
-    return data.token;
+  if (response.status === 401 || response.status === 403) {
+    return null;
   }
+
+  const data = await readJson(response);
+
+  if (!response.ok) {
+    throw new Error(
+      data?.message ||
+      "Sesi Neon Auth belum dapat diperiksa."
+    );
+  }
+
+  const token = response.headers.get("set-auth-jwt");
+
+  if (!token) {
+    return null;
+  }
+
+  return token;
+}
+
 
   async function apiFetch(path, options = {}) {
     const token = await getAccessToken().catch(function () {
