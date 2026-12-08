@@ -85,7 +85,7 @@ export async function onRequest(context) {
 
   const responseHeaders = new Headers();
 
-  for (const name of ['content-type', 'cache-control', 'location']) {
+  for (const name of ['content-type', 'cache-control', 'location', 'set-auth-jwt']) {
     const value = upstream.headers.get(name);
     if (value) responseHeaders.set(name, value);
   }
