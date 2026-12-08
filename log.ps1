@@ -8,7 +8,7 @@
 $ErrorActionPreference = "Stop"
 
 $Port = 47831
-$AllowedOrigin = "https://koggj.pages.dev"
+$AllowedOrigin = "https://gojak.pages.dev"
 $IdleTimeout = 900
 $LastActivity = Get-Date
 
