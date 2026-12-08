@@ -1,0 +1,353 @@
+
+/* =========================================
+   GOJAK TECHOPS
+   RESPONSIVE LAYOUT
+   Desktop, HP Portrait, HP Landscape
+   ========================================= */
+/* HP PORTRAIT */
+@media (max-width: 760px) and (orientation: portrait) {
+  :root {
+    --header-height: 68px;
+  }
+  /* Toast tidak tertutup navigasi bawah */
+  .toast-region {
+    right: 12px;
+    bottom: 86px;
+    width: calc(100vw - 24px);
+  }
+   
+  /* SIDEBAR */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform var(--transition);
+    box-shadow: 15px 0 40px rgba(0, 0, 0, .35);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-area {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* HEADER */
+
+  .topbar {
+    padding: 10px 15px;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .page-heading h1 {
+    font-size: 17px;
+  }
+
+  .page-heading p {
+    font-size: 10px;
+  }
+
+  .system-indicator {
+    display: none;
+  }
+
+  /* AREA KONTEN */
+
+  .content-area {
+    padding: 18px 14px 100px;
+  }
+
+
+  /* WELCOME PANEL */
+
+  .welcome-panel {
+    min-height: 145px;
+    padding: 22px 19px;
+    margin-bottom: 16px;
+  }
+
+  .welcome-panel h2 {
+    max-width: 260px;
+    font-size: 19px;
+  }
+
+  .welcome-panel p {
+    max-width: 260px;
+    font-size: 11px;
+  }
+
+  .welcome-decoration {
+    position: absolute;
+    right: 8px;
+    font-size: 75px;
+  }
+
+
+  /* DASHBOARD */
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    min-height: 105px;
+    padding: 13px 11px;
+    gap: 9px;
+    border-radius: 16px;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border-radius: 11px;
+  }
+
+  .stat-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .stat-info > span {
+    font-size: 10px;
+  }
+
+  .stat-info > strong {
+    font-size: 21px;
+  }
+
+  .stat-info small {
+    font-size: 9px;
+  }
+
+  .dashboard-lower-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dash-panel {
+    padding: 18px !important;
+  }
+
+  .dashboard-unit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dashboard-unit-card {
+    padding: 11px;
+  }
+
+
+  /* NAVIGASI BAWAH */
+
+  .mobile-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    min-height: 70px;
+    padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-top: 1px solid var(--border-bright);
+    background: rgba(12, 21, 34, .96);
+    backdrop-filter: blur(22px);
+  }
+
+  .mobile-nav-item {
+    min-width: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+  }
+
+  .mobile-nav-item span {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+  }
+
+  .mobile-nav-item svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mobile-qr-button svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mobile-nav-item small {
+    font-size: 9px;
+  }
+
+  .mobile-nav-item.active {
+    color: var(--blue-light);
+  }
+
+  .mobile-qr-button {
+    width: 48px;
+    height: 48px;
+    margin-top: -25px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #111d2d;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #48aaff, #1261d8);
+    color: white;
+    font-size: 23px;
+    box-shadow: var(--shadow-blue);
+  }
+
+}
+
+
+/* =========================================
+   HP KECIL — PORTRAIT
+   ========================================= */
+
+@media (max-width: 390px) and (orientation: portrait) {
+
+  .content-area {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .dashboard-grid {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    gap: 7px;
+    padding: 11px 8px;
+  }
+
+  .stat-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .stat-info > strong {
+    font-size: 19px;
+  }
+
+  .dashboard-lower-grid {
+    gap: 14px;
+  }
+
+  .dash-panel {
+    padding: 15px !important;
+  }
+
+  .dashboard-unit-grid {
+    gap: 8px;
+  }
+
+  .dashboard-unit-card {
+    padding: 10px;
+  }
+
+  .condition-table-header,
+  .condition-table-row {
+    grid-template-columns: minmax(0, 1fr) 65px 65px;
+    gap: 5px;
+    padding: 11px 9px;
+  }
+
+  .condition-name {
+    font-size: 11px;
+  }
+
+  .condition-table-header {
+    font-size: 10px;
+  }
+
+  .dashboard-schedule-summary {
+    gap: 6px;
+  }
+
+  .dashboard-schedule-summary > div {
+    padding: 9px 7px;
+  }
+
+  .dashboard-schedule-summary span {
+    font-size: 9px;
+  }
+
+}
+
+/* =========================================
+   HP LANDSCAPE
+   Sidebar dapat dibuka dan ditutup
+   ========================================= */
+
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+
+  .sidebar {
+    transform: translateX(0);
+    transition: transform var(--transition);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar.collapsed {
+    transform: translateX(-100%);
+  }
+
+  .side-nav {
+    flex: 0 0 auto;
+  }
+
+  .main-area {
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  transition: width var(--transition), margin-left var(--transition);
+}
+
+.main-area.sidebar-expanded {
+  width: 100%;
+  margin-left: 0;
+}
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .sidebar-overlay {
+    display: none !important;
+  }
+
+  .mobile-nav {
+    display: none !important;
+  }
+
+  .content-area {
+    padding-bottom: 45px;
+  }
+
+}
+

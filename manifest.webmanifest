@@ -1,0 +1,22 @@
+
+{
+  "id": "./",
+  "name": "GoJak TechOps",
+  "short_name": "TechOps",
+  "description": "IT Operations Management GoJak",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101722",
+  "theme_color": "#101722",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

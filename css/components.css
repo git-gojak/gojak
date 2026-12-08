@@ -1,0 +1,1041 @@
+/* =========================================================
+   GLOBAL NOTIFICATION — TOAST
+   Digunakan bersama oleh seluruh halaman
+   ========================================================= */
+
+.toast-region {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  padding: 13px 16px;
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--blue-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  box-shadow: var(--shadow-panel);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  animation: toast-enter 0.2s ease;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+}
+
+.profile-button {
+  width: 41px;
+  height: 41px;
+  border: 1px solid rgba(100, 175, 255, 0.4);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #268eff, #164da9);
+  color: white;
+  font-weight: 800;
+  box-shadow: var(--shadow-blue);
+}
+
+.glass-card,
+.stat-card,
+.welcome-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    145deg,
+    rgba(29, 44, 64, 0.88),
+    rgba(17, 27, 42, 0.94)
+  );
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(18px);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 16px;
+}
+
+/* Utility: elemen kiri dan kanan dalam satu baris */
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap !important;
+  gap: 8px;
+}
+
+.section-heading p,
+.card-heading p {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.card-heading {
+  margin-bottom: 20px;
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 45px;
+  border: 1px solid rgba(125, 190, 255, 0.35);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #329aff, #1260ce);
+  color: white;
+  box-shadow: var(--shadow-blue);
+  transition: var(--transition);
+}
+
+.primary-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.empty-state {
+  padding: 22px;
+  border: 1px dashed var(--border-bright);
+  border-radius: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.page-placeholder {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 1px dashed var(--border-bright);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.015);
+  text-align: center;
+}
+
+.page-placeholder p {
+  margin-top: 8px;
+}
+
+.placeholder-icon {
+  margin-bottom: 15px;
+  color: var(--blue-light);
+  font-size: 38px;
+}
+
+/* PAGINATION GLOBAL */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pagination-button:hover:not(:disabled) {
+  border-color: var(--blue-light);
+  color: var(--blue-light);
+}
+
+.pagination-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================================
+   INVENTARIS KOMPUTER DAN PRINTER
+   ========================================================= */
+
+.inventory-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inventory-heading,
+.inventory-toolbar,
+.inventory-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.inventory-heading h2 {
+  margin: 4px 0;
+  font-size: 21px;
+}
+
+.inventory-heading p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.inventory-button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.inventory-refresh-icon {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  transition: color .2s ease, background .2s ease;
+}
+
+.inventory-refresh-icon:hover {
+  color: #2563eb;
+  background: var(--bg-panel);
+}
+
+.inventory-refresh-icon svg {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  overflow: visible;
+  stroke-width: 2;
+}
+
+.inventory-refresh-icon:active svg {
+  transform: rotate(30deg);
+}
+
+.inventory-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.inventory-primary {
+  background: linear-gradient(135deg, #329aff, #1260ce);
+  border-color: rgba(125,190,255,.35);
+  color: #fff;
+}
+
+.inventory-danger {
+  color: #ff8585;
+}
+
+.inventory-search {
+  flex: 1;
+  min-width: 220px;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+.inventory-summary {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.inventory-summary strong {
+  color: var(--text-main);
+}
+
+.inventory-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg-panel);
+}
+
+.inventory-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.inventory-table th {
+  color: var(--text-secondary);
+  background: rgba(255,255,255,.025);
+  white-space: nowrap;
+}
+
+.inventory-table td {
+  color: var(--text-main);
+}
+
+.inventory-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.inventory-actions .inventory-button {
+  min-height: 30px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.inventory-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.inventory-status.active {
+  color: #7fe0ae;
+  background: rgba(44,190,115,.12);
+}
+
+.inventory-status.archived {
+  color: #b7bdc7;
+  background: rgba(150,150,150,.12);
+}
+
+.inventory-footer {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.inventory-pagination {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.inventory-pagination select {
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+}
+
+/* Modal Inventaris */
+
+.inventory-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2,7,14,.8);
+  backdrop-filter: blur(8px);
+}
+
+.inventory-modal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border: 1px solid var(--border-bright);
+  border-radius: 18px;
+  background: #142236;
+  box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
+
+.inventory-modal h3 {
+  margin: 0 35px 20px 0;
+}
+
+/* Grid dasar inventaris */
+
+.inventory-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inventory-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.inventory-detail-item small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.inventory-detail-item strong {
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.inventory-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.inventory-form-message {
+  margin-top: 12px;
+  color: #ff9b9b;
+  font-size: 12px;
+}
+
+/* Responsif dasar inventaris */
+
+@media (max-width: 600px) {
+  .inventory-heading {
+    align-items: flex-start;
+  }
+
+  .inventory-heading .inventory-button {
+    width: 100%;
+  }
+
+  .inventory-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-modal {
+    padding: 20px 15px;
+  }
+}
+
+/* =========================================================
+   GOJAK TECHOPS — MAINTENANCE
+   ========================================================= */
+
+/* Tampilan fallback dan loading */
+
+.maintenance-empty,
+.maintenance-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 130px;
+  padding: 22px;
+  border: 1px dashed var(--border-bright);
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Tombol Maintenance */
+
+.maintenance-button {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.maintenance-button:hover:not(:disabled) {
+  border-color: var(--blue-light);
+  filter: brightness(1.08);
+}
+
+.maintenance-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.maintenance-primary {
+  border-color: rgba(125,190,255,.35);
+  background: linear-gradient(135deg,#329aff,#1260ce);
+  color: white;
+  box-shadow: var(--shadow-blue);
+}
+
+/* Modal Maintenance */
+
+.maintenance-modal-open {
+  overflow: hidden;
+}
+
+.maintenance-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2,7,14,.82);
+  backdrop-filter: blur(8px);
+}
+
+.maintenance-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-bright);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#1b2a40,#101a29);
+  box-shadow: 0 25px 80px rgba(0,0,0,.55);
+}
+
+.maintenance-modal-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.maintenance-modal-header small {
+  color: var(--blue-light);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .8px;
+}
+
+.maintenance-modal-header h2 {
+  margin-top: 5px;
+  color: var(--text-main);
+  font-size: 17px;
+}
+
+.maintenance-modal-body {
+  overflow-y: auto;
+  padding: 19px;
+}
+
+.maintenance-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+/* QR Scanner */
+
+.maintenance-scanner-content > p {
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.maintenance-qr-reader {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #080d14;
+}
+
+.maintenance-qr-reader video {
+  border-radius: 12px;
+}
+
+.maintenance-scan-message {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.maintenance-error {
+  display: block;
+  margin-bottom: 12px;
+  color: #ff9292;
+}
+
+/* Konfirmasi perangkat dan Detail Inventaris */
+
+.maintenance-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.maintenance-detail-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.maintenance-detail-field svg {
+  flex: 0 0 18px;
+}
+
+.maintenance-detail-field strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Form Maintenance dan Inventaris */
+
+.maintenance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#guideRoot ol {
+  padding-left: 24px;
+}
+
+.maintenance-form-intro {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.maintenance-form-section {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,.02);
+}
+
+.maintenance-form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.maintenance-form-section-title > span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: rgba(48,139,255,.13);
+  color: var(--blue-light);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.maintenance-form-section-title > span svg {
+  width: 18px;
+  height: 18px;
+}
+
+.maintenance-form-section-title h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.maintenance-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+
+.maintenance-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.maintenance-field-wide {
+  grid-column: 1 / -1;
+}
+
+.maintenance-field > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+}
+
+.maintenance-field > span svg {
+  flex: 0 0 18px;
+}
+
+.maintenance-field > span b {
+  color: #ff8585;
+}
+
+.maintenance-field input:not([type="radio"]) {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-bright);
+  border-radius: 9px;
+  outline: none;
+  background: var(--bg-input);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 12px;
+}
+
+.maintenance-field input:focus {
+  border-color: var(--blue-light);
+}
+
+.maintenance-field input[readonly] {
+  opacity: .8;
+  cursor: not-allowed;
+}
+
+.maintenance-field small {
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.maintenance-field > strong {
+  display: block;
+  min-height: 40px;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(255,255,255,.025);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.maintenance-radio-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+.maintenance-radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.maintenance-radio-group input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue-light);
+}
+
+.maintenance-form-message {
+  min-height: 0;
+  color: #8fe0b5;
+  font-size: 12px;
+}
+
+.maintenance-form-message.error {
+  color: #ff9292;
+}
+
+/* =========================================================
+   RESPONSIF HP
+   Form Maintenance tetap satu kolom.
+   Form Inventaris tetap dua kolom.
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .maintenance-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .maintenance-modal {
+    max-height: 94vh;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .maintenance-modal-body {
+    padding: 15px;
+  }
+
+  .maintenance-detail-grid,
+  .maintenance-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .maintenance-field-wide {
+    grid-column: auto;
+  }
+
+  /* Khusus form inventaris komputer dan printer */
+  .inventory-form .maintenance-form-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .inventory-form .maintenance-field-wide {
+    grid-column: 1 / -1;
+  }
+
+  .maintenance-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .maintenance-modal-actions .maintenance-button {
+    width: 100%;
+  }
+
+  /* Detail inventaris tetap satu kolom agar nyaman dibaca */
+  .inventory-detail .maintenance-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   QR SCANNER — KHUSUS HP
+   Tidak mengubah modal Maintenance lainnya atau desktop
+   ========================================================= */
+
+.maintenance-scan-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 7px;
+  vertical-align: -3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 760px) {
+  .maintenance-scanner-modal {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .maintenance-scanner-modal .maintenance-modal {
+    width: 100%;
+    height: auto;
+    max-height: calc(
+      100dvh -
+      env(safe-area-inset-top) -
+      env(safe-area-inset-bottom) -
+      24px
+    );
+    border-radius: 18px;
+  }
+
+  .maintenance-scanner-modal .maintenance-modal-body {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .maintenance-scanner-modal .maintenance-scanner-content {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+}
+
+/* Menyembunyikan field kondisional */
+
+.maintenance-field[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   INVENTORY TABLE — SORTABLE COLUMN
+   Komputer, Printer, dan Maintenance
+   ========================================================= */
+
+.inventory-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.inventory-sort-button:hover {
+  color: var(--blue-light);
+}
+
+.inventory-sort-button:focus-visible {
+  outline: 2px solid var(--blue-light);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.inventory-sort-indicator {
+  min-width: 12px;
+  color: var(--blue-light);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* =========================================================
+   GOJAK TECHOPS — IKON DINAMIS
+   Warna ikon dikelola oleh CSS, bukan inline style JavaScript.
+   ========================================================= */
+
+.techops-icon {
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  overflow: visible;
+}
+
+.techops-icon-color-blue-light { color: var(--blue-light); }
+.techops-icon-color-green { color: var(--green); }
+.techops-icon-color-yellow { color: var(--yellow); }
+.techops-icon-color-red { color: var(--red); }
+.techops-icon-color-teal { color: var(--teal); }
+.techops-icon-color-purple { color: var(--purple); }
+.techops-icon-color-text-secondary { color: var(--text-secondary); }
+
+/* =========================================================
+   HARDWARE SCANNER — TOMBOL SALIN PERINTAH
+   ========================================================= */
+
+.hw-command-box {
+  position: relative;
+  padding-top: 42px;
+}
+
+.hw-command-box code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.hw-command-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.hw-command-copy .techops-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.hw-command-copy:hover {
+  border-color: var(--blue-light);
+}
