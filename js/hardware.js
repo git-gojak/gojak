@@ -3,12 +3,8 @@
   "use strict";
 
   const ENDPOINT = "http://127.0.0.1:47831";
-
-  const POWERSHELL_COMMAND =
-    'irm "https://raw.githubusercontent.com/git-gojak/gojak/main/log.ps1" | iex';
-
-  const LINUX_COMMAND =
-    'bash <(curl -fsSL "https://raw.githubusercontent.com/git-gojak/gojak/main/log.sh")';
+  const POWERSHELL_COMMAND = 'irm "https://gojak.pages.dev/log.ps1" | iex';
+  const LINUX_COMMAND = 'bash <(curl -fsSL "https://gojak.pages.dev/log.sh")';
 
   const SCAN_FIELDS = [
     ["komputer", "Computer Name", "computerName"],
