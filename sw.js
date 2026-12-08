@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "gojak-techops-ui-v11-inventory-qr";
+const CACHE_NAME = "gojak-techops-ui-v12-neon-api";
 
 const APP_FILES = [
   "./",
@@ -32,7 +31,6 @@ const APP_FILES = [
   "./icons/ui.svg"
 ];
 
-// INSTALL
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -41,7 +39,6 @@ self.addEventListener("install", event => {
   );
 });
 
-// ACTIVATE
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
@@ -57,29 +54,28 @@ self.addEventListener("activate", event => {
   );
 });
 
-// FETCH - NETWORK FIRST
 self.addEventListener("fetch", event => {
   const request = event.request;
-
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
-  // Jangan mengganggu API eksternal atau QR Bridge localhost.
   if (url.origin !== self.location.origin) return;
 
-  // Navigasi halaman.
+  // Respons login, token, dan API tidak boleh masuk cache PWA.
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) {
+    event.respondWith(fetch(request));
+    return;
+  }
+
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
-
             caches.open(CACHE_NAME)
               .then(cache => cache.put("./index.html", copy));
           }
-
           return response;
         })
         .catch(() =>
@@ -87,21 +83,17 @@ self.addEventListener("fetch", event => {
             .then(cached => cached || Response.error())
         )
     );
-
     return;
   }
 
-  // File CSS, JS, icon, dan file aplikasi.
   event.respondWith(
     fetch(request)
       .then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-
           caches.open(CACHE_NAME)
             .then(cache => cache.put(request, copy));
         }
-
         return response;
       })
       .catch(() =>

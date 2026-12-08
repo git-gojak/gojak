@@ -336,7 +336,7 @@ async function loadData() {
           <div class="stat-info">
             <span>Koneksi</span>
             <strong class="dashboard-connection-label">Memeriksa...</strong>
-            <small>Postgres | Supabase</small>
+            <small>PostgreSQL | Neon</small>
           </div>
         </article>
       `;

@@ -156,11 +156,11 @@
       "#techOpsProfileModal, " +
       "#techOpsProfileMenu, " +
       "#techOpsCreateAdminModal, " +
-      "#techOpsChangePasswordModal", 
+      "#techOpsChangePasswordModal",
       "#techOpsRecoveryPasswordModal"
     ).forEach(element => element.remove());
   }
-  
+
   function showProfile() {
     closeDynamicModal();
 
@@ -612,22 +612,22 @@
     button.textContent = "Menyimpan...";
 
     try {
+
       if (firstPassword) {
-        await TechOpsAPI.setFirstPassword(newPassword);
-      } else {
-        await TechOpsAPI.changePassword(
-          oldPassword,
-          newPassword
+        const result = await TechOpsAPI.setFirstPassword(newPassword);
+        closeDynamicModal();
+
+        notify(
+          result?.pending
+            ? "Tautan untuk membuat password pertama telah diminta dikirim ke email Admin. Periksa kotak masuk dan folder spam."
+            : "Password pertama berhasil dibuat."
         );
+        return;
       }
 
+      await TechOpsAPI.changePassword(oldPassword, newPassword);
       closeDynamicModal();
-
-      notify(
-        firstPassword
-          ? "Password pertama berhasil dibuat."
-          : "Password berhasil diganti."
-      );
+      notify("Password berhasil diganti.");
 
     } catch (err) {
       error.textContent =
@@ -701,7 +701,7 @@
       .addEventListener("submit", handleRecoveryPassword);
   }
 
-  
+
   async function handleRecoveryPassword(event) {
     event.preventDefault();
 
@@ -737,7 +737,7 @@
       closeDynamicModal();
 
       notify(
-        "Password berhasil diatur. Anda sudah masuk menggunakan akun Admin."
+        "Password berhasil diatur. Silakan login kembali menggunakan password baru."
       );
 
     } catch (err) {
@@ -879,6 +879,37 @@
       closeLogin();
     }
   });
+
+
+  const resetAccessButton = document.createElement("button");
+  resetAccessButton.type = "button";
+  resetAccessButton.className = "profile-action";
+  resetAccessButton.textContent = "Atur Password Pertama / Lupa Password";
+  resetAccessButton.addEventListener("click", async () => {
+    const email = String(emailInput.value || "").trim().toLowerCase();
+
+    if (!email) {
+      setLoginError("Masukkan email Admin terlebih dahulu.");
+      emailInput.focus();
+      return;
+    }
+
+    resetAccessButton.disabled = true;
+    resetAccessButton.textContent = "Mengirim tautan...";
+    setLoginError("");
+
+    try {
+      await TechOpsAPI.requestPasswordReset(email);
+      notify("Jika email tersebut terdaftar, tautan pengaturan password akan dikirim. Periksa kotak masuk dan folder spam.");
+    } catch (error) {
+      setLoginError(error.message || "Gagal meminta tautan password.");
+    } finally {
+      resetAccessButton.disabled = false;
+      resetAccessButton.textContent = "Atur Password Pertama / Lupa Password";
+    }
+  });
+
+  loginForm.appendChild(resetAccessButton);
 
   loginForm.addEventListener("submit", handleLogin);
 
