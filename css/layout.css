@@ -28,6 +28,9 @@
   padding: 0 9px 34px;
 }
 
+/* Lencana "GT" dasar (gradient/warna) dipakai bersama sidebar (.brand-logo)
+   dan modal login (.modal-logo). Ukuran .modal-logo diatur di modals.css —
+   bukan duplikat, tapi sengaja dipisah karena ukurannya beda konteks. */
 .brand-logo,
 .modal-logo {
   display: grid;

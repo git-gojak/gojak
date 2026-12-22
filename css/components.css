@@ -62,6 +62,12 @@
   box-shadow: var(--shadow-blue);
 }
 
+/* Gaya dasar "kaca" (border/gradient/bayangan) dipusatkan di sini dan
+   dipakai bersama oleh beberapa class. Ukuran, padding, dan posisi
+   tiap pemakaiannya diatur terpisah di file halaman masing-masing
+   (mis. .stat-card dan .welcome-panel lanjutannya ada di dashboard.css).
+   Jangan duplikasi border/gradient/bayangan di file lain — cukup tambah
+   nama class di daftar ini. */
 .glass-card,
 .stat-card,
 .welcome-panel {
@@ -107,7 +113,7 @@
   min-height: 45px;
   border: 1px solid rgba(125, 190, 255, 0.35);
   border-radius: 12px;
-  background: linear-gradient(135deg, #329aff, #1260ce);
+  background: var(--gradient-primary-button);
   color: white;
   box-shadow: var(--shadow-blue);
   transition: var(--transition);
@@ -267,7 +273,7 @@
 }
 
 .inventory-primary {
-  background: linear-gradient(135deg, #329aff, #1260ce);
+  background: var(--gradient-primary-button);
   border-color: rgba(125,190,255,.35);
   color: #fff;
 }
@@ -527,7 +533,7 @@
 
 .maintenance-primary {
   border-color: rgba(125,190,255,.35);
-  background: linear-gradient(135deg,#329aff,#1260ce);
+  background: var(--gradient-primary-button);
   color: white;
   box-shadow: var(--shadow-blue);
 }
@@ -559,7 +565,7 @@
   overflow: hidden;
   border: 1px solid var(--border-bright);
   border-radius: 18px;
-  background: linear-gradient(145deg,#1b2a40,#101a29);
+  background: var(--gradient-modal-panel);
   box-shadow: 0 25px 80px rgba(0,0,0,.55);
 }
 

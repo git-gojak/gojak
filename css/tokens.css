@@ -37,4 +37,10 @@
   --header-height: 82px;
 
   --transition: 0.22s ease;
+
+  /* Gradasi yang dipakai berulang (dulu ditulis hex manual di beberapa
+     file terpisah: components.css, modals.css). Disatukan di sini supaya
+     ganti warna cukup satu tempat. */
+  --gradient-primary-button: linear-gradient(135deg, #329aff, #1260ce);
+  --gradient-modal-panel: linear-gradient(145deg, #1b2a40, #101a29);
 }

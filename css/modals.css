@@ -22,7 +22,7 @@
   padding: 30px;
   border: 1px solid var(--border-bright);
   border-radius: 23px;
-  background: linear-gradient(145deg, #1b2a40, #101a29);
+  background: var(--gradient-modal-panel);
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
 }
 
