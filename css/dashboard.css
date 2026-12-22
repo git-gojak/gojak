@@ -139,9 +139,13 @@
   transition: var(--transition);
 }
 
-.dashboard-connection-label {
+/* .stat-info > strong (di atas) menang lewat urutan sumber, bukan
+   spesifisitas, jadi perlu selector lebih spesifik di sini (bukan
+   !important) supaya ukurannya tetap 19px, berbeda dari angka statistik
+   lain yang 26px. */
+.stat-info > strong.dashboard-connection-label {
   color: var(--green);
-  font-size: 19px !important;
+  font-size: 19px;
 }
 
 /* Susunan panel */
@@ -154,7 +158,7 @@
 
 .dash-panel {
   min-width: 0;
-  padding: 20px !important;
+  padding: 20px;
 }
 
 .dash-panel .card-heading {
