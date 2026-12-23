@@ -364,7 +364,7 @@
               data-admin-action
               ${isAdmin() ? "" : "hidden"}>
               ${inventoryIcon("scan")}
-              Scan Spesifikasi
+              Scan
             </button>
           ` : ""}
 
@@ -383,33 +383,21 @@
           <button
             class="inventory-button"
             type="button"
-            data-qr-select-page="${type}"
-            data-admin-action
-            ${isAdmin() ? "" : "hidden"}>
-            Pilih Halaman Ini
-          </button>
-
-          <button
-            class="inventory-button"
-            type="button"
             data-qr-generate="${type}"
             data-admin-action
             ${isAdmin() ? "" : "hidden"}>
-            ${inventoryIcon("pdf")}
-            Buat QR
+            ${inventoryIcon("qr-scanner")}
+            QR
           </button>
 
           <button
-            class="inventory-button inventory-primary"
             type="button"
-            data-add="${type}"
-            data-admin-action
-            ${isAdmin() ? "" : "hidden"}>
-            ${inventoryIcon("tambah")}
-            Tambah ${type === "computers" ? "Komputer" : "Printer"}
+            class="inventory-button"
+            data-evaluate-type="${type}">
+            ${inventoryIcon("evaluasi")}
+            Evaluasi
           </button>
         </div>
-       
 
         <div class="inventory-toolbar">
           <input
@@ -426,6 +414,16 @@
           title="Perbarui data">
           ${inventoryIcon("refresh")}
         </button>
+
+          <button
+            class="inventory-button inventory-primary"
+            type="button"
+            data-add="${type}"
+            data-admin-action
+            ${isAdmin() ? "" : "hidden"}>
+            ${inventoryIcon("tambah")}
+            Add
+          </button>
         </div>
         <div
           class="inventory-summary"
@@ -433,25 +431,21 @@
           Memuat data...
         </div>
 
-
-        <div class="inventory-heading">
-          <button
-            type="button"
-            class="inventory-button"
-            data-evaluate-type="${type}">
-            ${inventoryIcon("evaluasi")}
-            Evaluasi
-          </button>
-        </div>
-
-
         <div class="inventory-table-wrap">
           <table class="inventory-table">
 
             <thead>
               <tr>
                 <th>No.</th>
-                <th>QR</th>
+                <th>
+                  <input
+                    type="checkbox"
+                    data-qr-select-all="${type}"
+                    data-admin-action
+                    ${isAdmin() ? "" : "hidden"}
+                    aria-label="Pilih semua di halaman ini"
+                    title="Pilih semua di halaman ini">
+                </th>
                 ${config.columns.map(([key, label]) => `
                   <th
                     data-sort-type="${type}"
@@ -809,6 +803,20 @@
 
     if (next) {
       next.disabled = state.page[type] >= totalPages;
+    }
+
+    const selectAll = $(`[data-qr-select-all="${type}"]`);
+
+    if (selectAll && isAdmin()) {
+      const visibleIndexes = displayed.map(row => rows.indexOf(row));
+      const selectedCount = visibleIndexes.filter(
+        index => state.selectedQR[type].has(index)
+      ).length;
+
+      selectAll.checked =
+        visibleIndexes.length > 0 && selectedCount === visibleIndexes.length;
+      selectAll.indeterminate =
+        selectedCount > 0 && selectedCount < visibleIndexes.length;
     }
 
     updateSortIndicators(type);
@@ -1212,7 +1220,7 @@ async function startInkExport() {
       .filter(Boolean);
   }
 
-  function selectCurrentQRPage(type) {
+  function toggleCurrentQRPage(type, checked) {
     if (!isAdmin()) return;
 
     const body = $(`#${type}TableBody`);
@@ -1223,7 +1231,11 @@ async function startInkExport() {
       checkbox => {
         const index = Number(checkbox.dataset.index);
 
-        state.selectedQR[type].add(index);
+        if (checked) {
+          state.selectedQR[type].add(index);
+        } else {
+          state.selectedQR[type].delete(index);
+        }
       }
     );
 
@@ -1297,6 +1309,19 @@ async function startInkExport() {
       state.selectedQR[type].delete(index);
     }
   });
+
+  document.addEventListener("change", event => {
+    const selectAll = event.target.closest(
+      "[data-qr-select-all]"
+    );
+
+    if (!selectAll) return;
+
+    toggleCurrentQRPage(
+      selectAll.dataset.qrSelectAll,
+      selectAll.checked
+    );
+  });
   // =======================================================
   // EVENT KLIK
   // =======================================================
@@ -1318,13 +1343,6 @@ async function startInkExport() {
     const button = event.target.closest("button");
 
     if (!button) return;
-        if (button.dataset.qrSelectPage) {
-      selectCurrentQRPage(
-        button.dataset.qrSelectPage
-      );
-
-      return;
-    }
 
     if (button.dataset.qrGenerate) {
       startInventoryQR(
@@ -1478,7 +1496,7 @@ async function startInkExport() {
   function refreshAdminButtons() {
     document
       .querySelectorAll(
-        "[data-add], [data-hardware-scan], [data-ink-export], [data-qr-generate], [data-qr-select-page]"
+        "[data-add], [data-hardware-scan], [data-ink-export], [data-qr-generate], [data-qr-select-all]"
       )
       .forEach(button => {
         button.hidden = !isAdmin();
