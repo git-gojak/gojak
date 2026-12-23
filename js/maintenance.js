@@ -785,12 +785,65 @@ function formatDate(value) {
           </span>
         </div>
 
+        <div class="maintenance-scan-manual">
+          <p class="maintenance-scan-manual-hint">
+            QR rusak atau tidak dapat dipindai? Masukkan SN (serial
+            number) perangkat secara manual.
+          </p>
+
+          <form
+            id="maintenanceManualSerialForm"
+            class="maintenance-scan-manual-form"
+          >
+            <input
+              type="text"
+              id="maintenanceManualSerialInput"
+              placeholder="Masukkan SN perangkat"
+              autocomplete="off"
+            >
+
+            <button type="submit" class="maintenance-button">
+              ${window.TechOpsIcons.render("search")}
+              Cari
+            </button>
+          </form>
+        </div>
+
       </div>
     `;
 
     showModal("Scan QR Perangkat", content, true);
 
     startScanner();
+    bindManualSerialForm();
+  }
+
+  function bindManualSerialForm() {
+    const form = $("#maintenanceManualSerialForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const input = $("#maintenanceManualSerialInput");
+      const serial = input?.value.trim();
+
+      if (!serial) {
+        input?.focus();
+        return;
+      }
+
+      await stopScanner();
+
+      const messageText = $("#maintenanceScanMessageText");
+
+      if (messageText) {
+        messageText.textContent = "Memeriksa inventaris...";
+      }
+
+      await lookupDevice(serial);
+    });
   }
 
   async function startScanner() {
