@@ -47,6 +47,19 @@
   border-radius: 14px;
 }
 
+/* Dipakai saat lencana menampilkan inisial admin (teks), bukan ikon
+   aplikasi — mis. di menu akun dan halaman Profil Admin. Ditumpuk di
+   atas .brand-logo/.modal-logo supaya ukurannya tetap sama, hanya
+   gaya visualnya yang beda (gradient + teks, bukan gambar). */
+.initials-badge {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #55b1ff, #1261d8 75%);
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -188,6 +201,11 @@
   display: flex;
   align-items: center;
   gap: 15px;
+}
+
+/* Jangkar posisi untuk .profile-dropdown (menu akun) */
+.topbar-right {
+  position: relative;
 }
 
 .page-heading p {

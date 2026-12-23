@@ -181,7 +181,7 @@
         <button class="modal-close" type="button"
           aria-label="Tutup">×</button>
 
-        <div class="modal-logo">
+        <div class="modal-logo initials-badge">
           ${escapeHTML(initials(user))}
         </div>
 
@@ -387,64 +387,80 @@
   }
 
   function profileMenu() {
+    // Dulu tampil sebagai modal di tengah layar. Diubah jadi dropdown
+    // yang menempel di bawah avatar pojok kanan atas, seperti menu
+    // akun pada umumnya — bukan dialog yang menutupi layar.
+    const wasOpen = Boolean($("#techOpsProfileMenu"));
+
     closeDynamicModal();
 
-    const overlay = document.createElement("div");
-    overlay.className = "modal-overlay open";
-    overlay.id = "techOpsProfileMenu";
+    if (wasOpen) return;
 
-    overlay.innerHTML = `
-      <section class="modal-card profile-menu-card">
-        <button class="modal-close" type="button"
-          aria-label="Tutup">×</button>
+    const dropdown = document.createElement("div");
+    dropdown.className = "profile-dropdown";
+    dropdown.id = "techOpsProfileMenu";
+    dropdown.setAttribute("role", "menu");
 
-        <div class="modal-logo">
+    dropdown.innerHTML = `
+      <div class="profile-dropdown-header">
+        <div class="brand-logo initials-badge">
           ${escapeHTML(initials(state.user))}
         </div>
 
-        <h2>Admin</h2>
+        <div>
+          <strong>Admin</strong>
+          <span>Pengelolaan akun</span>
+        </div>
+      </div>
 
-        <p class="modal-description">
-          Pengelolaan akun
-        </p>
+      <button class="profile-action" data-action="profile" role="menuitem">
+        Profil Admin
+      </button>
 
-        <button class="profile-action" data-action="profile">
-          Profil Admin
-        </button>
+      <button class="profile-action" data-action="password" role="menuitem">
+        Ganti Password
+      </button>
 
-        <button class="profile-action" data-action="password">
-          Ganti Password
-        </button>
+      <button class="profile-action" data-action="admin-create" role="menuitem">
+        Manajemen Pengguna
+      </button>
 
-        <button class="profile-action" data-action="admin-create">
-          Manajemen Pengguna
-        </button>
-
-        <button class="profile-action danger" data-action="logout">
-          Keluar
-        </button>
-      </section>
+      <button class="profile-action danger" data-action="logout" role="menuitem">
+        Keluar
+      </button>
     `;
 
-    document.body.appendChild(overlay);
+    $(".topbar-right").appendChild(dropdown);
 
     avatar.setAttribute("aria-expanded", "true");
 
     function closeMenu() {
-      overlay.remove();
+      dropdown.remove();
       avatar.setAttribute("aria-expanded", "false");
+      document.removeEventListener("click", handleOutsideClick, true);
+      document.removeEventListener("keydown", handleEscape);
     }
 
-    overlay.querySelector(".modal-close")
-      .addEventListener("click", closeMenu);
-
-    overlay.addEventListener("click", event => {
-      if (event.target === overlay) {
-        closeMenu();
+    function handleOutsideClick(event) {
+      if (dropdown.contains(event.target) || event.target === avatar) {
+        return;
       }
-    });
+      closeMenu();
+    }
 
-    overlay.querySelectorAll("[data-action]")
+    function handleEscape(event) {
+      if (event.key === "Escape") closeMenu();
+    }
+
+    // Ditunda satu tick supaya klik yang baru saja membuka menu ini
+    // tidak langsung terhitung sebagai "klik di luar" dan menutupnya
+    // lagi seketika.
+    setTimeout(() => {
+      document.addEventListener("click", handleOutsideClick, true);
+      document.addEventListener("keydown", handleEscape);
+    }, 0);
+
+    dropdown.querySelectorAll("[data-action]")
       .forEach(button => {
         button.addEventListener("click", () => {
           const action = button.dataset.action;
