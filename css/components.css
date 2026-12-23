@@ -463,14 +463,6 @@
 /* Responsif dasar inventaris */
 
 @media (max-width: 600px) {
-  .inventory-heading {
-    align-items: flex-start;
-  }
-
-  .inventory-heading .inventory-button {
-    width: 100%;
-  }
-
   .inventory-form-grid {
     grid-template-columns: 1fr;
   }
