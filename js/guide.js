@@ -223,8 +223,8 @@
             <p><strong>Login:</strong></p>
 
             <ol>
-              <li>Tekan ikon profil GT di kanan atas.</li>
-              <li>Masukkan PIN sebanyak 6 digit.</li>
+              <li>Tekan ikon profil di kanan atas.</li>
+              <li>Masukkan Email Admin dan Password.</li>
               <li>Tekan Masuk.</li>
               <li>Pastikan status sudah aktif.</li>
             </ol>
@@ -232,13 +232,13 @@
             <p><strong>Logout:</strong></p>
 
             <ol>
-              <li>Tekan ikon profil.</li>
+              <li>Tekan ikon profil, menu akun akan muncul di bawahnya.</li>
               <li>Pilih Keluar.</li>
               <li>Konfirmasi jika diminta.</li>
             </ol>
 
             <p>
-              Jangan membagikan PIN kepada pihak
+              Jangan membagikan email dan password kepada pihak
               yang tidak memiliki kewenangan.
             </p>
           `)}
@@ -314,20 +314,26 @@
             </ol>
           `)}
 
-          ${guideItem(10, "Mengganti PIN", "key-round", `
+          ${guideItem(10, "Mengganti Password", "key-round", `
             <p>
-              PIN dapat diganti melalui menu profil
-              setelah berhasil login.
+              Password dapat diganti melalui menu profil
+              setelah berhasil login. Akun baru yang belum
+              memiliki password dapat membuat password pertama
+              lewat menu yang sama.
             </p>
 
             <ol>
               <li>Pastikan sudah login.</li>
-              <li>Tekan icon profil.</li>
-              <li>Pilih Ganti PIN.</li>
-              <li>Masukkan PIN lama.</li>
-              <li>Masukkan PIN baru sebanyak 6 digit.</li>
-              <li>Masukkan kembali PIN baru untuk konfirmasi.</li>
-              <li>Tekan Simpan PIN Baru.</li>
+              <li>Tekan ikon profil, lalu pilih Ganti Password.</li>
+              <li>
+                Jika akun baru dan belum punya password, pilih
+                "Belum punya password? Buat password pertama"
+                (kolom Password Lama tidak perlu diisi).
+              </li>
+              <li>Jika sudah punya password, masukkan Password Lama.</li>
+              <li>Masukkan Password Baru, minimal 8 karakter.</li>
+              <li>Masukkan kembali Password Baru untuk konfirmasi.</li>
+              <li>Tekan Simpan Password.</li>
             </ol>
           `)}
 
