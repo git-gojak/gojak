@@ -52,14 +52,26 @@
 }
 
 .profile-button {
+  display: grid;
+  place-items: center;
   width: 41px;
   height: 41px;
   border: 1px solid rgba(100, 175, 255, 0.4);
   border-radius: 50%;
+  overflow: hidden;
   background: linear-gradient(145deg, #268eff, #164da9);
   color: white;
   font-weight: 800;
   box-shadow: var(--shadow-blue);
+}
+
+/* Saat belum login, isinya ikon (icons/app-icon.svg), bukan inisial teks —
+   gambar mengisi penuh lingkaran lewat object-fit. Saat sudah login,
+   isinya tetap teks inisial Admin seperti semula. */
+.profile-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Gaya dasar "kaca" (border/gradient/bayangan) dipusatkan di sini dan

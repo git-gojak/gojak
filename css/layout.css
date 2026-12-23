@@ -28,16 +28,16 @@
   padding: 0 9px 34px;
 }
 
-/* Lencana "GT" dasar (gradient/warna) dipakai bersama sidebar (.brand-logo)
-   dan modal login (.modal-logo). Ukuran .modal-logo diatur di modals.css —
-   bukan duplikat, tapi sengaja dipisah karena ukurannya beda konteks. */
+/* Logo aplikasi (icons/app-icon.svg) dipakai bersama sidebar (.brand-logo)
+   dan modal login (.modal-logo). File SVG-nya sudah punya latar sendiri
+   (hexagon + "JS"), jadi di sini cukup atur ukuran, sudut, dan bayangan —
+   gambar mengisi penuh lewat object-fit. Ukuran .modal-logo diatur di
+   modals.css — bukan duplikat, tapi sengaja dipisah karena ukurannya beda
+   konteks. */
 .brand-logo,
 .modal-logo {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #55b1ff, #1261d8 75%);
-  color: white;
-  font-weight: 800;
+  display: block;
+  object-fit: cover;
   box-shadow: var(--shadow-blue);
 }
 
@@ -45,7 +45,6 @@
   width: 43px;
   height: 43px;
   border-radius: 14px;
-  font-size: 16px;
 }
 
 .brand-text {

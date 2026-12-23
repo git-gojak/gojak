@@ -41,11 +41,14 @@
   font-size: 12px;
 }
 
+/* Dulu teks "GT" raksasa transparan, sekarang jadi hiasan watermark
+   pakai ikon aplikasi (icons/app-icon.svg) dengan opacity rendah supaya
+   efeknya tetap sama: samar di belakang teks ucapan selamat datang. */
 .welcome-decoration {
-  color: rgba(130,190,255,.12);
-  font-size: 100px;
-  font-weight: 900;
-  line-height: 1;
+  width: 130px;
+  height: 130px;
+  flex-shrink: 0;
+  opacity: 0.14;
 }
 
 /* Ringkasan perangkat */
