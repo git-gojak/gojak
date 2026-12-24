@@ -234,6 +234,40 @@ function formatDate(value) {
   return text;
 }
 
+// Label berwarna untuk kolom Jenis, Kondisi, dan Penanganan pada
+// tabel riwayat Maintenance, supaya tiap nilai mudah dibedakan
+// sekilas tanpa harus membaca teksnya satu per satu.
+const MAINTENANCE_PILL_STYLES = {
+  asset: {
+    komputer: "maintenance-pill-blue",
+    printer: "maintenance-pill-teal"
+  },
+  condition: {
+    baik: "maintenance-pill-green",
+    "perlu perhatian": "maintenance-pill-yellow",
+    rusak: "maintenance-pill-red"
+  },
+  handler: {
+    teknisi: "maintenance-pill-blue-solid",
+    vendor: "maintenance-pill-purple"
+  }
+};
+
+function maintenancePill(group, value) {
+  const label = String(value || "-").trim() || "-";
+  const key = label.toLowerCase();
+  const styleClass = MAINTENANCE_PILL_STYLES[group]?.[key];
+
+  if (!styleClass) {
+    return escapeHTML(label);
+  }
+
+  return `
+    <span class="maintenance-pill ${styleClass}">
+      ${escapeHTML(label)}
+    </span>
+  `;
+}
 
   // =======================================================
   // HALAMAN MAINTENANCE
@@ -687,7 +721,7 @@ function formatDate(value) {
 
             <td>${escapeHTML(formatDate(row.Tanggal))}</td>
 
-            <td>${escapeHTML(row.jenis_aset || "-")}</td>
+            <td>${maintenancePill("asset", row.jenis_aset)}</td>
 
             <td>
               ${escapeHTML(
@@ -709,9 +743,9 @@ function formatDate(value) {
 
             <td>${escapeHTML(row.keterangan || "-")}</td>
 
-            <td>${escapeHTML(row.kondisi || "-")}</td>
+            <td>${maintenancePill("condition", row.kondisi)}</td>
 
-            <td>${escapeHTML(row.teknisi || "-")}</td>
+            <td>${maintenancePill("handler", row.teknisi)}</td>
           </tr>
         `;
       }).join("");

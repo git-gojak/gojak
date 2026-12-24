@@ -378,6 +378,55 @@
   background: rgba(242, 189, 75, .15);
 }
 
+/* Label berwarna di tabel riwayat Maintenance — kolom Jenis
+   (Komputer/Printer), Kondisi (Baik/Perlu Perhatian/Rusak), dan
+   Penanganan (Teknisi/Vendor). Bentuknya sama seperti
+   .inventory-status, warnanya beda per kelompok supaya tidak
+   tertukar makna dengan status Aktif/Arsip. */
+.maintenance-pill {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.maintenance-pill-green {
+  color: var(--green);
+  background: rgba(34, 199, 139, .15);
+}
+
+.maintenance-pill-yellow {
+  color: var(--yellow);
+  background: rgba(242, 189, 75, .15);
+}
+
+.maintenance-pill-red {
+  color: var(--red);
+  background: rgba(240, 100, 100, .15);
+}
+
+.maintenance-pill-blue {
+  color: var(--blue-light);
+  background: rgba(87, 168, 255, .15);
+}
+
+.maintenance-pill-teal {
+  color: var(--teal);
+  background: rgba(37, 195, 195, .15);
+}
+
+.maintenance-pill-blue-solid {
+  color: var(--blue);
+  background: rgba(37, 137, 255, .15);
+}
+
+.maintenance-pill-purple {
+  color: var(--purple);
+  background: rgba(166, 139, 255, .15);
+}
+
 .inventory-footer {
   color: var(--text-muted);
   font-size: 11px;
