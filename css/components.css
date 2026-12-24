@@ -472,6 +472,15 @@
   font-size: 12px;
 }
 
+/* Teks keterangan netral di dalam form modal inventaris (bukan
+   pesan galat) — mis. penjelasan sebelum isian jumlah tinta. */
+.inventory-form-hint {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* Responsif dasar inventaris */
 
 @media (max-width: 600px) {
