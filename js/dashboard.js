@@ -1139,12 +1139,6 @@ const pagination = schedules.length
       groups[device.type][category]++;
     });
 
-    const computerArchive = Number(state.archiveCounts.computers || 0);
-    const printerArchive = Number(state.archiveCounts.printers || 0);
-
-    groups.komputer.bad += computerArchive;
-    groups.printer.bad += printerArchive;
-
     const rows = [
       { key: "baik", label: "Baik" },
       { key: "attention", label: "Perlu Perhatian" },
