@@ -7,7 +7,7 @@
 
   window.TechOpsEvalStandard = {
     version: 2,
-    pageSize: 5,
+    pageSize: 10,
 
     status: {
       labels: {
