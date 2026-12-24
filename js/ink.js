@@ -5,6 +5,9 @@
 - Mesin perhitungan kebutuhan tinta
 - Data dari API printers.list
 - Printer Arsip tidak dihitung
+- Jumlah tinta per printer (BK/C/M/Y) bisa diatur lewat modal
+  sebelum PDF dibuat (lihat startInkExport() di js/inventory.js),
+  bukan lagi angka tetap di kode
 - Pembagian pembelian menjadi 4 tahap
 - Laporan PDF melalui tab baru (Ctrl + P)
    ========================================================= */
@@ -22,6 +25,26 @@
   };
 
   const state = { loading: false };
+
+  // Jumlah tinta yang diajukan untuk setiap printer aktif, per warna.
+  // Dulu ditulis langsung di kode (BK += 2, C/M/Y += 1 masing-masing).
+  // Sekarang jadi nilai baku yang bisa diganti pengguna lewat modal
+  // sebelum PDF dibuat (lihat startInkExport() di js/inventory.js).
+  const DEFAULT_QUANTITIES = { BK: 2, C: 1, M: 1, Y: 1 };
+
+  function normalizeQuantities(quantities) {
+    const source = quantities || {};
+
+    return COLORS.reduce((result, color) => {
+      const value = Number(source[color]);
+
+      result[color] = Number.isFinite(value) && value >= 0
+        ? Math.floor(value)
+        : DEFAULT_QUANTITIES[color];
+
+      return result;
+    }, {});
+  }
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -65,7 +88,8 @@
     return String(printer.unit || "").trim();
   }
 
-  function calculate(printers) {
+  function calculate(printers, quantitiesPerPrinter) {
+    const perPrinter = normalizeQuantities(quantitiesPerPrinter);
     const groups = new Map();
     const unsupported = [];
     const activePrinters = printers.filter(printer => !isArchived(printer));
@@ -107,10 +131,10 @@
       const row = groups.get(key);
 
       row.printers += 1;
-      row.quantities.BK += 2;
-      row.quantities.C += 1;
-      row.quantities.M += 1;
-      row.quantities.Y += 1;
+      row.quantities.BK += perPrinter.BK;
+      row.quantities.C += perPrinter.C;
+      row.quantities.M += perPrinter.M;
+      row.quantities.Y += perPrinter.Y;
     });
 
     const rows = [...groups.values()].sort((a, b) =>
@@ -213,7 +237,7 @@
     };
   }
 
-  async function loadData(onProgress) {
+  async function loadData(onProgress, quantitiesPerPrinter) {
     onProgress?.("Mengambil data printer terbaru...");
 
     const printers = await window.TechOpsAPI.get(
@@ -229,7 +253,7 @@
 
     onProgress?.("Menghitung kebutuhan dan pembagian tinta...");
 
-    return calculate(printers);
+    return calculate(printers, quantitiesPerPrinter);
   }
 
   function getRowCost(row) {
@@ -776,7 +800,7 @@
     state.loading = true;
 
     try {
-      const data = await loadData(options.onProgress);
+      const data = await loadData(options.onProgress, options.quantities);
 
       await exportPDF(
         data,
@@ -795,5 +819,9 @@
     }
   }
 
-  window.TechOpsInkExport = { run };
+  window.TechOpsInkExport = {
+    run,
+    colors: COLORS,
+    defaultQuantities: { ...DEFAULT_QUANTITIES }
+  };
 })();

@@ -1169,45 +1169,120 @@
     }
   }
 
- 
-async function startInkExport() {
-  if (!isAdmin()) {
-    alert("Fitur ini hanya dapat digunakan Admin.");
-    return;
-  }
 
-  const engine = window.TechOpsInkExport;
+  const INK_COLOR_LABELS = {
+    BK: "BK (Hitam)",
+    C: "C (Cyan)",
+    M: "M (Magenta)",
+    Y: "Y (Yellow)"
+  };
 
-  if (!engine || typeof engine.run !== "function") {
-    alert("Mesin ekspor PDF belum tersedia.");
-    return;
-  }
-
-  // Buka tab saat klik berlangsung agar tidak diblokir browser.
-  const printWindow = window.open("about:blank", "_blank");
-
-  if (!printWindow) {
-    alert("Tab baru diblokir browser. Izinkan pop-up untuk situs ini.");
-    return;
-  }
-
-  try {
-    printWindow.document.write(
-      "<!DOCTYPE html><html><body>Menyiapkan laporan Pengajuan Tinta...</body></html>"
-    );
-
-    await engine.run({ printWindow });
-
-  } catch (error) {
-    console.error("Pengajuan Tinta PDF gagal:", error);
-
-    if (!printWindow.closed) {
-      printWindow.close();
+  // Dulu jumlah tinta per printer (BK/C/M/Y) tertulis tetap di kode
+  // (js/ink.js). Sekarang ditanyakan lewat modal ini setiap kali
+  // sebelum PDF dibuat, supaya bisa diubah tanpa mengubah kode kalau
+  // kebijakan jumlah pengajuan berubah.
+  async function startInkExport() {
+    if (!isAdmin()) {
+      alert("Fitur ini hanya dapat digunakan Admin.");
+      return;
     }
 
-    alert(error.message || "Gagal menyiapkan laporan.");
+    const engine = window.TechOpsInkExport;
+
+    if (!engine || typeof engine.run !== "function") {
+      alert("Mesin ekspor PDF belum tersedia.");
+      return;
+    }
+
+    const colors = engine.colors || ["BK", "C", "M", "Y"];
+    const defaults = engine.defaultQuantities || { BK: 2, C: 1, M: 1, Y: 1 };
+
+    const overlay = openModal(
+      "Jumlah Tinta per Printer",
+      `
+        <form class="inventory-form maintenance-form" data-ink-quantity-form>
+
+          <p class="inventory-form-hint">
+            Atur jumlah tinta yang diajukan untuk setiap printer
+            aktif, per warna, sebelum laporan PDF dibuat.
+          </p>
+
+          <div class="maintenance-form-grid inventory-form-grid">
+            ${colors.map(color => `
+              <label class="maintenance-field">
+                <span>${escape(INK_COLOR_LABELS[color] || color)}</span>
+                <input
+                  name="${color}"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="${escape(String(defaults[color] ?? 0))}"
+                  required
+                  autocomplete="off">
+              </label>
+            `).join("")}
+          </div>
+
+          <div class="inventory-form-footer">
+            <button type="button" class="inventory-button" data-cancel>
+              ${inventoryIcon("circle-x")}
+              Batal
+            </button>
+
+            <button type="submit" class="inventory-button inventory-primary">
+              ${inventoryIcon("pdf")}
+              Buat PDF
+            </button>
+          </div>
+
+        </form>
+      `
+    );
+
+    $("[data-cancel]", overlay).onclick = closeModal;
+
+    const form = $("[data-ink-quantity-form]", overlay);
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const quantities = {};
+
+      colors.forEach(color => {
+        const input = form.elements.namedItem(color);
+        quantities[color] = Number(input?.value) || 0;
+      });
+
+      closeModal();
+
+      // Tab dibuka di dalam handler submit ini (klik tombol "Buat
+      // PDF") supaya tetap dianggap aksi pengguna dan tidak
+      // diblokir browser.
+      const printWindow = window.open("about:blank", "_blank");
+
+      if (!printWindow) {
+        alert("Tab baru diblokir browser. Izinkan pop-up untuk situs ini.");
+        return;
+      }
+
+      try {
+        printWindow.document.write(
+          "<!DOCTYPE html><html><body>Menyiapkan laporan Pengajuan Tinta...</body></html>"
+        );
+
+        await engine.run({ printWindow, quantities });
+
+      } catch (error) {
+        console.error("Pengajuan Tinta PDF gagal:", error);
+
+        if (!printWindow.closed) {
+          printWindow.close();
+        }
+
+        alert(error.message || "Gagal menyiapkan laporan.");
+      }
+    });
   }
-}
 
   // =======================================================
   // INVENTORY QR
