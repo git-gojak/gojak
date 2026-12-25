@@ -15,7 +15,7 @@ body {
   background:
     radial-gradient(
       circle at 75% -10%,
-      rgba(37, 137, 255, 0.10),
+      rgba(var(--blue-rgb), 0.10),
       transparent 32%
     ),
     var(--bg-main);

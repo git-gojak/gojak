@@ -14,8 +14,8 @@
   flex-direction: column;
   background: linear-gradient(
     160deg,
-    rgba(24, 37, 55, 0.98),
-    rgba(12, 20, 32, 0.98)
+    var(--sidebar-gradient-start),
+    var(--sidebar-gradient-end)
   );
   border-right: 1px solid var(--border);
   backdrop-filter: blur(22px);
@@ -54,7 +54,7 @@
 .initials-badge {
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #55b1ff, #1261d8 75%);
+  background: var(--gradient-badge);
   color: white;
   font-weight: 800;
   font-size: 16px;
@@ -105,18 +105,18 @@
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.045);
-  color: white;
+  background: rgba(var(--surface-tint-rgb), 0.045);
+  color: var(--text-main);
 }
 
 .nav-item.active {
-  color: white;
+  color: var(--text-main);
   background: linear-gradient(
     100deg,
-    rgba(37, 137, 255, 0.23),
-    rgba(37, 137, 255, 0.07)
+    rgba(var(--blue-rgb), 0.23),
+    rgba(var(--blue-rgb), 0.07)
   );
-  border-color: rgba(37, 137, 255, 0.24);
+  border-color: rgba(var(--blue-rgb), 0.24);
   box-shadow: inset 3px 0 var(--blue);
 }
 
@@ -150,7 +150,7 @@
   padding: 13px;
   border: 1px solid var(--border);
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--surface-tint-rgb), 0.025);
 }
 
 .system-card div {
@@ -172,7 +172,7 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 12px rgba(34, 199, 139, 0.65);
+  box-shadow: 0 0 12px rgba(var(--green-rgb), 0.65);
 }
 
 .main-area {
@@ -191,7 +191,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: rgba(11, 17, 27, 0.82);
+  background: var(--topbar-bg);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(20px);
 }

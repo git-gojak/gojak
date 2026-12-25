@@ -278,4 +278,14 @@
     <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
   </symbol>
 
+  <!-- TEMA -->
+  <symbol id="sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.5"/>
+    <path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/>
+  </symbol>
+
+  <symbol id="moon" viewBox="0 0 24 24">
+    <path d="M20.5 14.5a8.5 8.5 0 1 1-9-11 7 7 0 0 0 9 11z"/>
+  </symbol>
+
 </svg>
