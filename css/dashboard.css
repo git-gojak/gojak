@@ -19,10 +19,10 @@
   background:
     radial-gradient(
       circle at 85% 50%,
-      rgba(37,137,255,.24),
+      rgba(var(--blue-rgb), .24),
       transparent 34%
     ),
-    linear-gradient(120deg,#192b43,#132238);
+    linear-gradient(120deg, var(--welcome-gradient-start), var(--welcome-gradient-end));
 }
 
 .eyebrow {
@@ -131,7 +131,7 @@
   right: -45px;
   top: -48px;
   border-radius: 50%;
-  background: rgba(75,155,255,.055);
+  background: rgba(var(--blue-light-rgb), .055);
   pointer-events: none;
 }
 
@@ -196,7 +196,7 @@
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(255,255,255,.025);
+  background: rgba(var(--surface-tint-rgb), .025);
 }
 
 .dashboard-unit-card > strong {
@@ -257,7 +257,7 @@
   padding: 12px 10px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: rgba(255,255,255,.025);
+  background: rgba(var(--surface-tint-rgb), .025);
 }
 
 .dashboard-schedule-summary strong {
@@ -328,7 +328,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(255,255,255,.02);
+  background: rgba(var(--surface-tint-rgb), .02);
 }
 
 .condition-table-header,
@@ -342,7 +342,7 @@
 
 .condition-table-header {
   min-height: 44px;
-  background: rgba(37,137,255,.09);
+  background: rgba(var(--blue-rgb), .09);
   border-bottom: 1px solid var(--border);
   color: var(--text-secondary);
   font-size: 11px;
@@ -388,7 +388,7 @@
 
 .condition-indicator.baik {
   background: var(--green);
-  box-shadow: 0 0 8px rgba(34,199,139,.4);
+  box-shadow: 0 0 8px rgba(var(--green-rgb), .4);
 }
 
 .condition-indicator.attention {
@@ -441,5 +441,5 @@
 
 .dashboard-offline {
   background: var(--red) !important;
-  box-shadow: 0 0 9px rgba(240,100,100,.5) !important;
+  box-shadow: 0 0 9px rgba(var(--red-rgb), .5) !important;
 }

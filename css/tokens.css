@@ -8,12 +8,19 @@
 
   --blue: #2589ff;
   --blue-light: #57a8ff;
+  --blue-rgb: 37, 137, 255;
+  --blue-light-rgb: 87, 168, 255;
 
   --green: #22c78b;
+  --green-rgb: 34, 199, 139;
   --yellow: #f2bd4b;
+  --yellow-rgb: 242, 189, 75;
   --red: #f06464;
+  --red-rgb: 240, 100, 100;
   --teal: #25c3c3;
+  --teal-rgb: 37, 195, 195;
   --purple: #a68bff;
+  --purple-rgb: 166, 139, 255;
 
   --text-main: #edf3fb;
   --text-secondary: #a2b0c2;
@@ -22,25 +29,110 @@
   --border: rgba(160, 185, 215, 0.12);
   --border-bright: rgba(115, 165, 225, 0.24);
 
+  /* Overlay netral dipakai untuk aksen halus di atas permukaan (hover,
+     garis kartu tipis, header tabel, bayangan). Terang di tema gelap,
+     gelap di tema terang — supaya efeknya tetap kelihatan di kedua tema,
+     dipakai lewat rgba(var(--surface-tint-rgb), alpha) dan
+     rgba(var(--shadow-rgb), alpha). */
+  --surface-tint-rgb: 255, 255, 255;
+  --shadow-rgb: 0, 0, 0;
+
+  /* Teks status merah/hijau yang kontrasnya diatur manual per tema
+     (dulu beberapa hex nyaris sama ditulis terpisah: #ff8585, #ff9292,
+     #ff9b9b, #7fe0ae, #8fe0b5 — disatukan jadi dua variabel ini). */
+  --text-danger: #ff8585;
+  --text-success: #7fe0ae;
+
+  /* Permukaan khusus yang bukan gradasi aksen biru tombol/logo */
+  --sidebar-gradient-start: rgba(24, 37, 55, 0.98);
+  --sidebar-gradient-end: rgba(12, 20, 32, 0.98);
+  --card-gradient-start: rgba(29, 44, 64, 0.88);
+  --card-gradient-end: rgba(17, 27, 42, 0.94);
+  --welcome-gradient-start: #192b43;
+  --welcome-gradient-end: #132238;
+  --topbar-bg: rgba(11, 17, 27, 0.82);
+  --mobile-nav-bg: rgba(12, 21, 34, 0.96);
+  --overlay-backdrop: rgba(2, 7, 14, 0.8);
+  /* Latar jendela pratinjau kamera QR — sengaja tetap gelap konstan di
+     kedua tema, seperti viewfinder kamera pada umumnya. */
+  --surface-camera: #080d14;
+
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
 
   --shadow-panel:
-    0 12px 35px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    0 12px 35px rgba(var(--shadow-rgb), 0.24),
+    inset 0 1px 0 rgba(var(--surface-tint-rgb), 0.035);
 
   --shadow-blue:
-    0 5px 22px rgba(37, 137, 255, 0.25);
+    0 5px 22px rgba(var(--blue-rgb), 0.25);
 
   --sidebar-width: 248px;
   --header-height: 82px;
 
   --transition: 0.22s ease;
 
-  /* Gradasi yang dipakai berulang (dulu ditulis hex manual di beberapa
-     file terpisah: components.css, modals.css). Disatukan di sini supaya
-     ganti warna cukup satu tempat. */
+  /* Gradasi bermerek (logo, tombol, lencana inisial, tombol QR di nav
+     HP) — sengaja tetap biru konstan di kedua tema, bukan ikut
+     berubah seperti warna permukaan/teks. Dulu ditulis hex manual di
+     beberapa file terpisah: components.css, layout.css, modals.css,
+     responsive.css. Disatukan di sini supaya ganti warna cukup satu
+     tempat. */
   --gradient-primary-button: linear-gradient(135deg, #329aff, #1260ce);
   --gradient-modal-panel: linear-gradient(145deg, #1b2a40, #101a29);
+  --gradient-badge: linear-gradient(145deg, #55b1ff, #1261d8 75%);
+  --gradient-avatar: linear-gradient(145deg, #268eff, #164da9);
+  --gradient-qr-button: linear-gradient(145deg, #48aaff, #1261d8);
+}
+
+/* Tema terang — diaktifkan lewat atribut data-theme="light" di <html>,
+   diatur dan disimpan oleh js/theme.js. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-main: #f3f6fb;
+  --bg-panel: #ffffff;
+  --bg-input: #eef2f8;
+
+  --blue: #1d6fe0;
+  --blue-light: #2f82f0;
+  --blue-rgb: 29, 111, 224;
+  --blue-light-rgb: 47, 130, 240;
+
+  --green: #15925f;
+  --green-rgb: 21, 146, 95;
+  --yellow: #a96d08;
+  --yellow-rgb: 169, 109, 8;
+  --red: #d6453f;
+  --red-rgb: 214, 69, 63;
+  --teal: #0e8f8f;
+  --teal-rgb: 14, 143, 143;
+  --purple: #7c57e8;
+  --purple-rgb: 124, 87, 232;
+
+  --text-main: #16202e;
+  --text-secondary: #4d5c72;
+  --text-muted: #6c7a90;
+
+  --border: rgba(30, 45, 70, 0.12);
+  --border-bright: rgba(30, 70, 130, 0.22);
+
+  --surface-tint-rgb: 20, 35, 60;
+  --shadow-rgb: 40, 55, 80;
+
+  --text-danger: #c0392b;
+  --text-success: #15803d;
+
+  --sidebar-gradient-start: rgba(255, 255, 255, 0.98);
+  --sidebar-gradient-end: rgba(236, 241, 248, 0.98);
+  --card-gradient-start: rgba(255, 255, 255, 0.92);
+  --card-gradient-end: rgba(243, 247, 252, 0.97);
+  --welcome-gradient-start: #dce9fb;
+  --welcome-gradient-end: #eef4fc;
+  --topbar-bg: rgba(255, 255, 255, 0.85);
+  --mobile-nav-bg: rgba(255, 255, 255, 0.92);
+  --overlay-backdrop: rgba(20, 30, 48, 0.4);
+
+  --gradient-modal-panel: linear-gradient(145deg, #ffffff, #eef2f8);
 }

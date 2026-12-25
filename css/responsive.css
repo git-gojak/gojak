@@ -20,7 +20,7 @@
   .sidebar {
     transform: translateX(-100%);
     transition: transform var(--transition);
-    box-shadow: 15px 0 40px rgba(0, 0, 0, .35);
+    box-shadow: 15px 0 40px rgba(var(--shadow-rgb), .35);
   }
 
   .sidebar.open {
@@ -156,7 +156,7 @@
     align-items: center;
     justify-content: space-around;
     border-top: 1px solid var(--border-bright);
-    background: rgba(12, 21, 34, .96);
+    background: var(--mobile-nav-bg);
     backdrop-filter: blur(22px);
   }
 
@@ -213,9 +213,9 @@
     margin-top: -25px;
     display: grid;
     place-items: center;
-    border: 3px solid #111d2d;
+    border: 3px solid var(--bg-main);
     border-radius: 17px;
-    background: linear-gradient(145deg, #48aaff, #1261d8);
+    background: var(--gradient-qr-button);
     color: white;
     font-size: 23px;
     box-shadow: var(--shadow-blue);

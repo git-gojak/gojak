@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(2, 7, 14, 0.78);
+  background: var(--overlay-backdrop);
   backdrop-filter: blur(9px);
 }
 
@@ -23,7 +23,7 @@
   border: 1px solid var(--border-bright);
   border-radius: 23px;
   background: var(--gradient-modal-panel);
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 25px 80px rgba(var(--shadow-rgb), 0.5);
 }
 
 .modal-close {
@@ -83,7 +83,7 @@
   border: 1px solid var(--border-bright);
   border-radius: 11px;
   background: var(--bg-input);
-  color: white;
+  color: var(--text-main);
 }
 
 /* Garis pemisah antar-bagian di dalam satu modal (mis. "Manajemen
@@ -114,7 +114,7 @@
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: rgba(255,255,255,.025);
+  background: rgba(var(--surface-tint-rgb), .025);
 }
 
 .profile-detail small {
@@ -142,7 +142,7 @@
   border: 1px solid var(--border-bright);
   border-radius: 18px;
   background: var(--gradient-modal-panel);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 60px rgba(var(--shadow-rgb), 0.45);
 }
 
 .profile-dropdown-header {
@@ -168,14 +168,14 @@
   padding: 10px 14px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: rgba(255,255,255,.035);
+  background: rgba(var(--surface-tint-rgb), .035);
   color: var(--text-main);
   text-align: left;
 }
 
 .profile-action:hover {
   border-color: var(--border-bright);
-  background: rgba(37,137,255,.10);
+  background: rgba(var(--blue-rgb), .10);
 }
 
 .profile-action.danger {
